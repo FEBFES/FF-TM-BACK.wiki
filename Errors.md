@@ -10,7 +10,7 @@ JSON:
 
 * entity: string
 * fieldName: string
-* notFoundValue: string
+* value: string
 * message: string
 
 The following entities currently exist: 
