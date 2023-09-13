@@ -8,6 +8,7 @@ Usually it's used for entity, when entity not found.
 
 JSON:
 
+* status: string
 * entity: string
 * fieldName: string
 * value: string
@@ -27,6 +28,7 @@ Example:
 
 ```
 {
+   "status": "NOT_FOUND"
    "entity": "User"
    "fieldName": "id"
    "value": "4"
@@ -40,6 +42,7 @@ Now this error code is used only when registering a user. If entity already exis
 
 JSON:
 
+* status: string
 * entity: string
 * fieldName: string
 * value: string
@@ -49,6 +52,7 @@ Example:
 
 ```
 {
+   "status": "ENTITY_ALREADY_EXISTS"
    "entity": "User"
    "fieldName": "email"
    "value": "some_email@email.com"
