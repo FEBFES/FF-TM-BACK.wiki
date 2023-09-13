@@ -1,4 +1,4 @@
-# Errors
+# Error codes
 
 Below are the error codes that will be in the response
 
