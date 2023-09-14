@@ -90,3 +90,5 @@ List of entities can be found in **NOT_FOUND** error code description
    }
 }
 ```
+
+Ваня, когда будешь делать структуры в обстракциях(errorType) (авторизация, регистрация), то проверь чтобы в рамках одной обстракции была одна структура создания ошибки ('{user} with {email} already exist')
