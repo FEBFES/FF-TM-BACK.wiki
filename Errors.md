@@ -66,9 +66,11 @@ List of entities can be found in **NOT_FOUND** error code description
 
 
 --- COMMENTARIY FROM CEO OF THE F/F ---
+```
 {
    "status": "ENTITY_ALREADY_EXISTS",
    "errorType": "AUTH",
+   "statusCode": "228",
    "structure": {
      "entity": "User"
      "fieldName": "email"
@@ -76,3 +78,15 @@ List of entities can be found in **NOT_FOUND** error code description
      "message": "User with email=some_email@email.com already exists"
    }
 }
+```
+
+```
+{
+   "status": "ENTITY_ALREADY_EXISTS",
+   "errorType": "RIGHTS",
+   "statusCode": 403,
+   "structure": {
+     "message": "Forbidden (member rights)"
+   }
+}
+```
