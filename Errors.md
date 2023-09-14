@@ -61,3 +61,18 @@ Example:
 ```
 
 List of entities can be found in **NOT_FOUND** error code description
+
+
+
+
+--- COMMENTARIY FROM CEO OF THE F/F ---
+{
+   "status": "ENTITY_ALREADY_EXISTS",
+   "errorType": "AUTH",
+   "structure": {
+     "entity": "User"
+     "fieldName": "email"
+     "value": "some_email@email.com"
+     "message": "User with email=some_email@email.com already exists"
+   }
+}
