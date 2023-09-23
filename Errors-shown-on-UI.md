@@ -23,12 +23,17 @@ Common JSON:
 ### Error types:
 1. AUTH
 2. PROJECT
+3. ROLE
 
 
 ### AUTH type error obj fields:
 * entity: string
 * fieldName: string
 * value: string
+
+### ROLE type error obj fields:
+* expected: string
+* actual: string
 
 ## NOT_FOUND - 404
 
@@ -91,53 +96,31 @@ For example, project name can't be null
 }
 ```
 
-## TOKEN_EXPIRED - 401
-
-```
-{
-   "statusCode": 401,
-   "status": "TOKEN_EXPIRED",
-   "errorType": "TOKEN",
-   "message": "Failed for [token]: Access token has expired. Please make a new authenticate request"
-}
-```
-
-## PROJECT_OWNER - 409
+## PROJECT_COLUMN - 409
 
 ```
 {
    "statusCode": 409,
-   "status": "PROJECT_OWNER",
+   "status": "PROJECT_COLUMN",
    "errorType": "PROJECT",
-   "message": "You cannot perform any actions with the owner in this project"
+   "message": "Project with id=3 doesn't contain column with id=4"
 }
 ```
 
 
---- COMMENTARIY FROM CEO OF THE F/F ---
-```
-{
-   "status": "ENTITY_ALREADY_EXISTS",
-   "errorType": "AUTH",
-   "statusCode": "228",
-   "structure": {
-     "entity": "User"
-     "fieldName": "email"
-     "value": "some_email@email.com"
-     "message": "User with email=some_email@email.com already exists"
-   }
-}
-```
+## ROLE_CHECK - 403
+
+In this example, the user is expected to have the MEMBER_PLUS role to perform the action, but they have MEMBER
 
 ```
 {
-   "status": "ENTITY_ALREADY_EXISTS",
-   "errorType": "RIGHTS",
    "statusCode": 403,
-   "structure": {
-     "message": "Forbidden (member rights)"
+   "status": "ROLE_CHECK ",
+   "errorType": "ROLE",
+   "message": "Required role for this action is MEMBER_PLUS",
+   "error": {
+       "expected": "MEMBER_PLUS",
+       "actual": "MEMBER"
    }
 }
 ```
-
-Ваня, когда будешь делать структуры в обстракциях(errorType) (авторизация, регистрация), то проверь чтобы в рамках одной обстракции была одна структура создания ошибки ('{user} with {email} already exist')
