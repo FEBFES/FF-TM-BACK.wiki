@@ -9,6 +9,7 @@ Common JSON:
 * statusCode: int
 * errorType: string
 * error: obj
+* timestamp: string
 
 ### Entities:
 1. File
@@ -46,6 +47,7 @@ Usually it's used for entity - when entity not found.
    "statusCode": 404,
    "status": "NOT_FOUND",
    "errorType": "AUTH",
+   "timestamp": "2023-09-24T09:06:36.316+00:00",
    "message": "User with id=4 not found",
    "error": {
        "entity": "User",
@@ -66,6 +68,7 @@ Now this error code is used only when registering a user. If entity already exis
    "statusCode": 409,
    "status": "ENTITY_ALREADY_EXISTS",
    "errorType": "AUTH",
+   "timestamp": "2023-09-24T09:06:36.316+00:00",
    "message": "User with email=some_email@email.com already exists",
    "error": {
        "entity": "User",
@@ -89,6 +92,7 @@ For example, project name can't be null
    "statusCode": 422,
    "status": "ARGUMENT_NOT_VALID",
    "errorType": "PROJECT",
+   "timestamp": "2023-09-24T09:06:36.316+00:00",
    "message": "[Invalid Name: Empty name]",
    "error": {
        "reason": "[Invalid Name: Empty name]"
@@ -103,6 +107,7 @@ For example, project name can't be null
    "statusCode": 409,
    "status": "PROJECT_COLUMN",
    "errorType": "PROJECT",
+   "timestamp": "2023-09-24T09:06:36.316+00:00",
    "message": "Project with id=3 doesn't contain column with id=4"
 }
 ```
@@ -117,6 +122,7 @@ In this example, the user is expected to have the MEMBER_PLUS role to perform th
    "statusCode": 403,
    "status": "ROLE_CHECK ",
    "errorType": "ROLE",
+   "timestamp": "2023-09-24T09:06:36.316+00:00",
    "message": "Required role for this action is MEMBER_PLUS",
    "error": {
        "expected": "MEMBER_PLUS",
