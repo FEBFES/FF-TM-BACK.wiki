@@ -80,6 +80,27 @@ Now this error code is used only when registering a user. If entity already exis
 
 List of entities can be found in **NOT_FOUND** error code description
 
+## BAD_CREDENTIALS- 422
+
+Wrong password
+
+### Example: 
+
+```
+{
+   "statusCode": 422,
+   "status": "BAD_CREDENTIALS",
+   "errorType": "AUTH",
+   "timestamp": "2023-09-24T09:06:36.316+00:00",
+   "message": "Bad credentials",
+   "error": {
+       "entity": "User",
+       "fieldName": "password",
+       "value": null
+   }
+}
+```
+
 
 ## ARGUMENT_NOT_VALID - 422
 
